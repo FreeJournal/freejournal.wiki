@@ -28,6 +28,10 @@ GitHub Issues
 -------------
 To keep track of work, we will use GitHub issues.
 
+### Milestones
+
+We will use Milestones for each sprint to identify which issues need to be completed.
+
 ### Labels
 
  * `front-end`: front-end issues

@@ -43,7 +43,8 @@ PubCollection = {
     "address" : [collection channel BitMessage address (see above)],
     "documents" : [comma-separated list of SHA256 document hashes],
     "merkle" : [Merkle root of 'documents' list above],
-    "BTC" : [Bitcoin address associated with publisher]
+    "BTC" : [Bitcoin address associated with publisher],
+    "version" : [index revision number]
 }
 ```
 

@@ -22,11 +22,31 @@ If successful, this project will fulfill the following goals:
 
 # Overall System Architecture
 
+The system consists of three mandatory external dependencies:
+
+- FreeNet, for document hosting in a secure persistent distributed hash table
+- BitMessage, for publishing document indexes with moderately short time-to-live
+- Bitcoin, for ranking/rating documents and providing trusted timestamps (participation optional)
+
+and several optional dependencies:
+
+- Tor or other anonymized routing network
+
+Future iterations of the protocol may replace BitMessage with one of the upcoming alternative projects, such as the Ethereum Whisper protocol, if they are better able to meet the stated high-level objectives.
+
 ## Documents and Collections
+
+Overall, the goal of this system is to share **documents** organized into **collections** (similar to a photo gallery of photos).  Both the documents and collections can have titles and descriptions, and collections can have keywords for searchability.
+
+When publishing a collection, a **DocIndex** message is sent to the main FreeJournal BitMessage channel as a broadcast.  Other nodes notice this message, mirroring the collection if it meets their local criteria.  The documents are uploaded to FreeNet and cached on the FreeJournal nodes for local redundancy.
+
+Mirroring FreeJournal nodes occasionally republish the DocIndex message to the main channel in order to avoid expiries.  Furthermore, FreeJournal nodes occasionally reupload locally cached documents in FreeNet to ensure their availability.
 
 ## Node Communications
 
 # Message Protocol
+
+The message protocol is based on JSON.  Each message is stripped of extraneous whitespace to reduce the required PoW on the BitMessage network.  Further iterations of the protocol may take advantage of packed binary data if we find further compression is necessary, though this is unlikely given current space requirements.
 
 ## Message Types
 
@@ -59,6 +79,7 @@ PubCollection = {
     "address" : [collection channel BitMessage address (see above)],
     "documents" : [comma-separated list of (SHA256 document hash,document title,document description) triples],
     "merkle" : [Merkle root of 'documents' list above],
+    "tree"   : [full Merkle tree of documents],
     "BTC" : [Bitcoin address associated with publisher],
     "version" : [index revision number]
 }
@@ -66,7 +87,7 @@ PubCollection = {
 
 Each message can be identified by its "merkle" field, which is assumed to be unique.
 
-Each message captures the state of a collection of documents, encapsulating the available documents and metadata around their publication.
+Each message captures the state of a collection of documents, encapsulating the available documents and metadata around their publication.  Each collection can be uniquely identified by the "address" field, containing its BitMessage address.  New versions of indices as specified by the "version" field replace old versions automatically in all nodes, allowing for the retroactive editing or addition of documents to collections.  Timestamps, however, are individual to each document and cannot be retroactively edited as they are published as a proof of knowledge (hash) on the Bitcoin network.
 
 When a node *subscribes* to a collection, its default behavior will be to rebroadcast the associated PubCollection message every two weeks or any time it sees a request (see below), for a total maximum of one rebroadcast per week.
 
@@ -106,4 +127,6 @@ In order to allow for private document collections, the protocol allows for the 
 
 # Trusted Timestamping
 
-Trusted timestamping of each individual document is achieved by cross-referencing OP_RETURN data in the Bitcoin blockchain.  
+Trusted timestamping of each individual document is achieved by cross-referencing OP_RETURN data in the Bitcoin blockchain.  The Merkle root of a collection is broadcast to the Bitcoin blockchain.  Each document stored locally stores the latest timestamped/checkpointed Merkle tree, and timestamps are verified by checking the network for this Merkle root and providing the document's Merkle path.
+
+While collections will always store only the latest data as specified by the index version, they also store old Merkle trees and their associated versions.  When a new timestamp comes in on the Bitcoin network, the local database is checked for any Merkle trees with the same root.  All documents in the Merkle tree are then updated with this timestamp and Merkle tree if they do not have an older timestamp associated with them.

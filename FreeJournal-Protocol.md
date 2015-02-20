@@ -125,6 +125,8 @@ The document share message is intended to share documents between nodes, with al
 
 In order to allow for private document collections, the protocol allows for the AES encryption of the payload, description, and title of any document message.  These AES keys can then be shared offline/out-of-band or through BitMessage private message.
 
+**NOTE:** this feature will not be developed in the initial FreeJournal prototype, but is intended for future growth and extensibility of the protocol to satisfy private publication needs with the same guarantees we provide to public publications.
+
 # Trusted Timestamping
 
 Trusted timestamping of each individual document is achieved by cross-referencing OP_RETURN data in the Bitcoin blockchain.  The Merkle root of a collection is broadcast to the Bitcoin blockchain.  Each document stored locally stores the latest timestamped/checkpointed Merkle tree, and timestamps are verified by checking the network for this Merkle root and providing the document's Merkle path.

@@ -4,6 +4,22 @@ AUTHORS: Phil, Wenxue, Fernando
 
 # Abstract Goals
 
+The goal of this project is to facilitate the publication of documents without providing a direct link to the source of the documents' identity, and while creating a network over which these documents can be published without censorship or removal by any single third party.
+
+If successful, this project will fulfill the following goals:
+
+- **Deniability**: An omnipotent network observer gains no knowledge on a source publishing documents other than that they are using anonymity software (BitMessage, Tor, etc).  No conclusive evidence of the document publication is possible through exclusively network analysis.
+
+- **Transparency**: Any interested users can view all details about the operation of the network, participate in the network, and check the validity of network data themselves.  Developers can develop tools around these purposes.
+
+- **Inclusiveness**: Participation in the protocol will be open to all, with no financial or significant computational upstart requirements.
+
+- **Integrity and Availability**: Documents sent to the network will be maintained for a reasonable time period given enough node/user interest, allowing other users to save them for public record and archival purposes.  Documents will be accessible for the entire network long as they are hosted by a single node.
+
+- **Fine-grained Control**: Nodes have the right to decide how to allocate their computational resources.  By allowing for optional whitelisting and blacklisting policies, we allow nodes to remove resources they do not wish to support from their drives.  This allows the content of the overall network to be democratic and to depend on a set of nodes.
+
+- **Built-in Trust**: Users can rank and vote on the popularity of documents in a trusted way using the Bitcoin blockchain or other machine-verifiable tokens.  Users can sort by a variety of ranking systems to expose controversial documents and hedge against manipulation of this system.
+
 # Overall System Architecture
 
 ## Documents and Collections
@@ -41,7 +57,7 @@ PubCollection = {
     "description" : [collection description],
     "keywords" : [collection keywords],
     "address" : [collection channel BitMessage address (see above)],
-    "documents" : [comma-separated list of SHA256 document hashes],
+    "documents" : [comma-separated list of (SHA256 document hash,document title,document description) triples],
     "merkle" : [Merkle root of 'documents' list above],
     "BTC" : [Bitcoin address associated with publisher],
     "version" : [index revision number]
@@ -53,28 +69,6 @@ Each message can be identified by its "merkle" field, which is assumed to be uni
 Each message captures the state of a collection of documents, encapsulating the available documents and metadata around their publication.
 
 When a node *subscribes* to a collection, its default behavior will be to rebroadcast the associated PubCollection message every two weeks or any time it sees a request (see below), for a total maximum of one rebroadcast per week.
-
-### Document Share Message (PubDocument)
-
-```
-PubDocument = {
-    ...
-    "type_id" : 2,
-    "title" : [document title],
-    "description" : [document description],
-    "part" : [sequential part number, for document chunking into smaller sizes],
-    "payload" : [binary document payload, base64 encoded],
-    "hash" : [SHA-256 hash of document (for integrity check)],
-    "merkle" : [path of document to Merkle root through Merkle tree],
-    "BTC" : [Bitcoin address associated with publisher]
-}
-```
-
-Each message can be uniquely identified by its "hash" field, which is assumed to be unique.
-
-Each message captures the transmission of a single part of a single document (up to 180 kB).
-
-PubDocument messages are rebroadcast by any node subscribing to the document collection if the last time the node has seen the message broadcast on the network exceeds two weeks or a document request is encountered.
 
 ### Rebroadcast Request (Rebroadcast)
 
@@ -112,4 +106,4 @@ In order to allow for private document collections, the protocol allows for the 
 
 # Trusted Timestamping
 
-Trusted timestamping of each individual document is achieved by cross-referencing OP_RETURN data in the Bitcoin blockchain with [todo describe this]
+Trusted timestamping of each individual document is achieved by cross-referencing OP_RETURN data in the Bitcoin blockchain.  

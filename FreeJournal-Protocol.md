@@ -44,6 +44,8 @@ Mirroring FreeJournal nodes occasionally republish the DocIndex message to the m
 
 ## Node Communications
 
+We defer all manners of node communication and P2P synchronization to the BitMessage network, or underlying broadcast technology.  Nodes only need to receive BitMessage broadcasts and have access to FreeNet to participate in the FreeJournal network, and never need to directly communicate with other FreeJournal nodes in the network by design.
+
 # Message Protocol
 
 The message protocol is based on JSON.  Each message is stripped of extraneous whitespace to reduce the required PoW on the BitMessage network.  Further iterations of the protocol may take advantage of packed binary data if we find further compression is necessary, though this is unlikely given current space requirements.

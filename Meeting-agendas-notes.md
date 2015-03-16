@@ -1,1 +1,14 @@
-Here will be our notes and agendas
+Iteration 4 meeting agenda
+* Bitmessage Listener quality control
+    * Dan
+* Bitmessage Keep Alive
+    * Drew
+* Bitcoin integration
+    * Wenxue
+* Celery and Flask updates
+    * Walker
+* Uploader updates
+    * Fernando
+* Frontend updates and Documentation
+    * Phil
+* Iteration 5 plans

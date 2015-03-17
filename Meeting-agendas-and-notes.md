@@ -3,6 +3,8 @@ Iteration 4 meeting agenda
     * Dan
 * Bitmessage Keep Alive
     * Drew
+* FreeNet Document Uploading
+    * Brian
 * Bitcoin integration
     * Wenxue
 * Celery and Flask updates

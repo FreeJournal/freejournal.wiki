@@ -5,8 +5,6 @@ Iteration 4 meeting agenda
     * Drew
 * Bitcoin integration
     * Wenxue
-* Celery and Flask updates
-    * Walker
 * Uploader updates
     * Fernando
 * Frontend updates and Documentation
